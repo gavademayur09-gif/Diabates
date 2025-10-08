@@ -1,70 +1,170 @@
-# Getting Started with Create React App
+# HealthAI Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive healthcare platform with patient management, health reports, and AI analysis capabilities. Built with React frontend and Node.js/Express backend.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Patient Management**: Complete patient lifecycle management with medical history tracking
+- **Health Reports**: Secure file upload and storage of medical reports
+- **AI Analysis**: AI-powered analysis of health reports with actionable insights
+- **User Authentication**: Role-based access control for healthcare professionals
+- **Modern UI**: Beautiful, responsive interface built with React and Tailwind CSS
+- **Secure Backend**: RESTful API with JWT authentication and comprehensive security
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+HealthAI Platform/
+├── src/                    # React frontend source code
+│   ├── Components/         # React components
+│   ├── services/           # API services and utilities
+│   └── ...
+├── backend/                # Node.js/Express backend
+│   ├── models/             # Database models
+│   ├── routes/             # API route handlers
+│   ├── middleware/         # Custom middleware
+│   └── ...
+├── package.json            # Frontend dependencies
+└── backend/package.json    # Backend dependencies
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Quick Start
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 or higher)
+- MongoDB (local or cloud instance)
+- npm or yarn
 
-### `npm run build`
+### 1. Frontend Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Install frontend dependencies
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Start the React development server
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The frontend will run on `http://localhost:3000`
 
-### `npm run eject`
+### 2. Backend Setup
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+# Navigate to backend directory
+cd backend
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Install backend dependencies
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# Copy environment configuration
+cp env.example .env
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Edit .env file with your configuration
+# Set MONGODB_URI and JWT_SECRET
 
-## Learn More
+# Seed the database with initial data
+npm run seed
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Start the backend server
+npm run dev
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The backend will run on `http://localhost:5000`
 
-### Code Splitting
+### 3. Database Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Make sure MongoDB is running and accessible. The backend will automatically connect to the database specified in your `.env` file.
 
-### Analyzing the Bundle Size
+## Default Users
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+After running the database seeder, you can log in with these credentials:
 
-### Making a Progressive Web App
+| Email | Password | Role | Access Level |
+|-------|----------|------|--------------|
+| admin@healthai.com | admin123 | Admin | Full system access |
+| doctor@healthai.com | doctor123 | Doctor | Patient and report management |
+| nurse@healthai.com | nurse123 | Nurse | Patient and report management |
+| staff@healthai.com | staff123 | Staff | Basic access |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## API Documentation
 
-### Advanced Configuration
+The backend provides a comprehensive REST API with the following main endpoints:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **Authentication**: `/api/auth/*` - Login, registration, token management
+- **Patients**: `/api/patients/*` - Patient CRUD operations
+- **Health Reports**: `/api/health-reports/*` - Report upload and management
+- **Users**: `/api/users/*` - User profile management
 
-### Deployment
+For detailed API documentation, see `backend/README.md`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Development
 
-### `npm run build` fails to minify
+### Frontend Development
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The React frontend uses:
+- **React 18** with functional components and hooks
+- **Tailwind CSS** for styling
+- **Custom components** for healthcare-specific functionality
+
+### Backend Development
+
+The Express backend includes:
+- **MongoDB** with Mongoose ODM
+- **JWT authentication** with role-based access control
+- **File upload** handling with Multer
+- **Input validation** with express-validator
+- **Security middleware** (Helmet, CORS, rate limiting)
+
+## Environment Variables
+
+### Frontend (.env)
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+### Backend (.env)
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/healthai
+JWT_SECRET=your-secret-key
+JWT_EXPIRE=24h
+MAX_FILE_SIZE=10485760
+UPLOAD_PATH=./uploads
+```
+
+## File Upload
+
+The system supports:
+- **PDF documents** (.pdf)
+- **Images** (.jpg, .jpeg, .png)
+- **Word documents** (.doc, .docx)
+
+Maximum file size: 10MB (configurable)
+
+## Security Features
+
+- **JWT Authentication**: Secure token-based authentication
+- **Role-Based Access Control**: Different permissions for different user roles
+- **Input Validation**: Comprehensive validation on all inputs
+- **Rate Limiting**: Protection against brute force attacks
+- **CORS**: Configurable cross-origin resource sharing
+- **Helmet**: Security headers for Express
+- **Password Hashing**: Bcrypt-based password encryption
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details
+
+## Support
+
+For issues and questions, please create an issue in the repository.
